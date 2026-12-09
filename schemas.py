@@ -1,0 +1,29 @@
+from typing import Literal
+from pydantic import BaseModel, Field, field_validator
+
+
+class SalaryRange(BaseModel):
+    min_salary: int | None = Field(default=None, description="Minimum annual salary")
+    max_salary: int | None = Field(default=None, description="Maximum annual salary")
+    currency: str = Field(default="INR", description="Currency code like INR or USD")
+
+    @field_validator("min_salary", "max_salary")
+    @classmethod
+    def reject_negative_salary(cls, value: int | None) -> int | None:
+        if value is not None and value < 0:
+            raise ValueError("Salary cannot be negative.")
+        return value
+
+
+class JobPosting(BaseModel):
+    title: str = Field(..., min_length=2, description="Job role title")
+    experience_years: int | None = Field(default=None, ge=0, le=40)
+    work_mode: Literal["remote", "hybrid", "onsite"] = "onsite"
+    skills: list[str] = Field(default_factory=list)
+    salary: SalaryRange | None = None
+
+    @field_validator("skills")
+    @classmethod
+    def normalize_skills(cls, skills: list[str]) -> list[str]:
+        cleaned = [s.strip().lower() for s in skills if s and s.strip()]
+        return list(dict.fromkeys(cleaned))
