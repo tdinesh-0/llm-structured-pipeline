@@ -3,8 +3,8 @@ from pydantic import BaseModel, Field, field_validator
 
 
 class SalaryRange(BaseModel):
-    min_salary: int | None = Field(default=None, description="Minimum annual salary")
-    max_salary: int | None = Field(default=None, description="Maximum annual salary")
+    min_salary: int | None = Field(default=None, description="Minimum annual salary in exact currency units (e.g., 14 LPA -> 1400000)")
+    max_salary: int | None = Field(default=None, description="Maximum annual salary in exact currency units (e.g., 22 LPA -> 2200000)")
     currency: str = Field(default="INR", description="Currency code like INR or USD")
 
     @field_validator("min_salary", "max_salary")
