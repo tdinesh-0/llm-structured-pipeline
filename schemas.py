@@ -27,3 +27,7 @@ class JobPosting(BaseModel):
     def normalize_skills(cls, skills: list[str]) -> list[str]:
         cleaned = [s.strip().lower() for s in skills if s and s.strip()]
         return list(dict.fromkeys(cleaned))
+
+class JobBatch(BaseModel):
+    jobs: list[JobPosting] = Field(default_factory=list)
+    total_found: int = Field(ge=0)
