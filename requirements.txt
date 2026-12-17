@@ -1,0 +1,6 @@
+google-genai
+pydantic>=2.0
+python-dotenv
+fastapi
+uvicorn[standard]
+pytest

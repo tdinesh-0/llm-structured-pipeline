@@ -21,7 +21,7 @@ class ExtractRequest(BaseModel):
 class SearchRequest(BaseModel):
     query: str = Field(..., min_length=2, description="Semantic search query.")
     top_k: int = Field(default=3, ge=1, le=10)
-    store_path: str = Field(default=str(DEFAULT_STORE_PATH))
+    store_path: str = Field(default_factory=lambda: os.getenv("STORE_PATH", str(DEFAULT_STORE_PATH)))
 
 
 def extract_job_from_text(raw_text: str) -> JobPosting:
